@@ -1,0 +1,42 @@
+[paths]
+# NetExec home folder (contains nxc.conf and workspaces/)
+nxc_path = "~/.nxc"
+# Workspace to read, when unset the active workspace from nxc.conf is used
+# workspace = "default"
+
+[programs]
+# Program preselected when a share is chosen
+smb_default = "smbclientng"   # smbclientng | mount
+nfs_default = "nxc"           # nxc | mount
+# Binaries used in the generated commands
+smbclientng_binary = "smbclientng"
+nxc_binary = "nxc"
+# Folder in which the mount points are created (mount program)
+mount_base_path = "/mnt"
+# Prefix mkdir / mount with sudo (not needed when running as root, e.g. in Exegol)
+use_sudo = false
+
+# Keybinds list: https://github.com/Textualize/textual/blob/main/src/textual/keys.py
+[keybindings]
+generate_command = "f1"
+copy_ip_clipboard = "f2"
+copy_share_clipboard = "f3"
+switch_protocol = "f4"
+quit = "ctrl+c"
+
+[theme]
+primary = "#0178D4"
+secondary = "#004578"
+accent = "#ffa62b"
+foreground = "#e0e0e0"
+# background = ""
+success = "#4EBF71"
+warning = "#ffa62b"
+error = "#ba3c5b"
+# surface = ""
+# panel = ""
+dark = true
+clipboard_icon = "📋"
+command_icon = "🚀"
+switch_icon = "🔀"
+inline = true

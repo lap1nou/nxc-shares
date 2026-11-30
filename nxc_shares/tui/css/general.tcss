@@ -1,0 +1,72 @@
+/* General */
+Input {
+    margin: 1;
+}
+
+Button {
+    margin: 0 1;
+}
+/* General end */
+
+/* Button bottom bar (use, copy, cancel) */
+#actions_horizontal {
+    align: center bottom;
+    height: auto;
+    margin-top: 1;
+}
+/* Button bottom bar end */
+
+/* Modal */
+ModalScreen {
+    align: center middle;
+    overflow: auto auto;
+}
+
+ModalScreen > Container {
+    padding: 0 1;
+    overflow: auto auto;
+    height: auto;
+    width: auto;
+    border: inner $background;
+    background: $surface;
+    border-title-align: center;
+    border-title-style: bold;
+    border-title-color: white;
+}
+
+CommandScreen > Container {
+    width: 90;
+    max-width: 100%;
+    height: auto;
+}
+
+CommandScreen Label {
+    margin-top: 1;
+    text-style: bold;
+    color: $accent;
+}
+
+#share_summary {
+    margin-top: 1;
+}
+
+#program_radioset {
+    width: 100%;
+}
+
+#command_preview {
+    height: 6;
+}
+/* Modal end */
+
+/* Main table: fill remaining space so the search bar stays visible */
+ObjectsDataTable {
+    height: 1fr;
+}
+
+/* In inline mode the Screen is auto-height, so 1fr collapses:
+   cap the table instead */
+Screen:inline ObjectsDataTable {
+    height: auto;
+    max-height: 20;
+}

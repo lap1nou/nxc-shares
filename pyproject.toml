@@ -1,0 +1,40 @@
+[project]
+name = "nxc-shares"
+version = "1.0"
+description = "nxc-shares is a read-only TUI to browse the SMB and NFS shares discovered by NetExec and generate the command to access them."
+readme = "README.md"
+requires-python = ">=3.11,<4"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "rich>=14.2.0,<15",
+    "textual>=6.6.0,<7",
+    "pyperclip>=1.9.0,<2",
+    "SQLAlchemy>=2.0.44,<3",
+    "argcomplete>=3.1.4,<4",
+]
+
+[project.scripts]
+nxc-shares = "nxc_shares.__main__:main"
+
+[dependency-groups]
+dev = [
+    "textual-dev==1.7.0",
+]
+
+[tool.uv]
+default-groups = "all"
+exclude-newer = "2 weeks"
+
+[tool.uv.build-backend]
+module-name = "nxc_shares"
+module-root = ""
+
+[build-system]
+requires = ["uv_build>=0.10.7,<0.11.0"]
+build-backend = "uv_build"

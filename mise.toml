@@ -1,0 +1,21 @@
+[hooks]
+enter = "mise i -q && uv sync"
+
+[tools]
+ruff = "latest"
+uv = "latest"
+python = "3.13"
+
+[tasks]
+lint = "ruff format . && ruff check ."
+
+[tasks.debug]
+description = ""
+usage = '''
+arg "<type>" help="Program to debug (creds or hosts)" default="creds" { choices "creds" "hosts" }
+'''
+
+run = '''
+echo "[*] Please run the 'uv run textual console -x EVENT -x DEBUG -x SYSTEM' command"
+uv run textual run --dev nxc-shares.py browse
+'''
